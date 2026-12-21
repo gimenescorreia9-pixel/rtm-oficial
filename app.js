@@ -66,7 +66,7 @@ function renderPlans(items,online,mode='off'){
       }
       const check=document.createElement('button');check.type='button';check.className='btn outline';check.textContent='Consultar pagamento';form.append(check);
       let busy=false;
-      async function poll(){if(busy||!form.isConnected||!modal.open)return;busy=true;try{const d=await postOrder('/api/pix/status',{token});if(d.state==='active'){if(d.id!==r.id||d.plan!==p.id||d.cents!==r.cents)throw Error('order_mismatch');form.onsubmit=null;renderPixSuccess(d,form,email);return}if(d.state==='refund_review'){status.textContent='Pagamento em revisão. Consulte o suporte.';check.remove();return}status.textContent=d.state==='processing'?'Pagamento recebido. Ativando licença…':'Aguardando confirmação do Pix. Não pague novamente.'}catch{status.textContent='Não foi possível consultar. Tente novamente sem gerar outro Pix.'}finally{busy=false}}
+      async function poll(){if(busy||!form.isConnected||!modal.open)return;busy=true;try{const d=await postOrder('/api/pix/status',{token});if(d.state==='active'){if(d.id!==r.id||d.plan!==p.id||d.cents!==r.cents)throw Error('order_mismatch');form.onsubmit=null;renderPixSuccess({...d,nome:profile.nome},form,email);return}if(d.state==='refund_review'){status.textContent='Pagamento em revisão. Consulte o suporte.';check.remove();return}status.textContent=d.state==='processing'?'Pagamento recebido. Ativando licença…':'Aguardando confirmação do Pix. Não pague novamente.'}catch{status.textContent='Não foi possível consultar. Tente novamente sem gerar outro Pix.'}finally{busy=false}}
       check.onclick=poll;let count=0;const timer=setInterval(()=>{if(!form.isConnected||!modal.open||!check.isConnected||++count>180){clearInterval(timer);return}poll()},10000);if(r.state!=='pending')poll();return;
      }
      const r=await postOrder('/api/checkout',{...profile,email,confirm,plan:p.id,mode,token});
@@ -74,6 +74,7 @@ function renderPlans(items,online,mode='off'){
      if(dest.origin!==(mode==='test'?'https://sandbox.mercadopago.com.br':'https://www.mercadopago.com.br')||!r.id)throw Error();
      if(!form.isConnected||!modal.open)return;
      localStorage.setItem('rtm:'+r.id,token);
+     try{sessionStorage.setItem('rtm-cert:'+r.id,profile.nome)}catch{}
      msg.textContent='Pedido criado. Redirecionando para o Mercado Pago…';
      const link=document.createElement('a');link.className='btn';link.href=dest.href;link.textContent='Continuar no Mercado Pago';
      submit.replaceWith(link);
@@ -118,7 +119,7 @@ function rtmProfile(data){
  return nome.length<=120&&/^\p{L}[\p{L}\p{M}.'’\-]*(?: \p{L}[\p{L}\p{M}.'’\-]*)+$/u.test(nome)&&whatsapp?{nome,whatsapp}:null;
 }
 modal.style.maxHeight='90dvh';modal.style.overflowY='auto';
-const trialButton=document.getElementById('trial-start');if(trialButton)trialButton.onclick=()=>{document.getElementById('rtm-order-form')?.remove();$('dialog h2').textContent='48 horas grátis';$('dialog p').textContent='Você já possui conta IQ Option?';const form=document.createElement('form');form.id='rtm-order-form';form.style.cssText='display:grid;gap:12px;margin:16px 0';form.innerHTML='<label><input type="radio" name="account" value="yes" required> Sim, já tenho conta</label><label><input type="radio" name="account" value="no"> Não, preciso criar uma conta</label><div id="trial-fields"></div>';const fields=form.querySelector('#trial-fields');form.onchange=()=>{const choice=new FormData(form).get('account');if(choice==='no'){fields.innerHTML='<a class="btn" target="_blank" rel="noopener noreferrer" href="https://affiliate.iqoption.net/redir/?aff=332498&aff_model=revenue&afftrack=rtm">Criar conta IQ Option</a><p>Link de afiliado: podemos receber comissão.</p>'}else if(!fields.querySelector('input')){fields.innerHTML='<label>Nome completo<input name="nome" required maxlength="120" autocomplete="name"></label><label>WhatsApp com DDD<input type="tel" name="whatsapp" required maxlength="23" autocomplete="tel" placeholder="(35) 99999-9999"></label><small>Usamos seu nome e WhatsApp no cadastro e para confirmar a licença no Telegram. Use o mesmo número do Telegram.</small><label>E-mail IQ Option<input type="email" name="email" required maxlength="254"></label><label>Confirme seu e-mail<input type="email" name="confirm" required maxlength="254"></label><button class="btn" type="submit">Ativar 48 horas</button><p role="status"></p>';for(const input of fields.querySelectorAll('input'))input.style.cssText='display:block;width:100%;padding:12px;margin:6px 0;background:#101b2b;color:white;border:1px solid #43536a;border-radius:8px'}};form.onsubmit=async e=>{e.preventDefault();const f=new FormData(form),email=String(f.get('email')).trim().toLowerCase(),confirm=String(f.get('confirm')).trim().toLowerCase(),status=fields.querySelector('[role=status]'),button=fields.querySelector('button');if(email!==confirm){status.textContent='Os e-mails precisam ser iguais.';return}const profile=rtmProfile(Object.fromEntries(f));if(!profile){status.textContent="Informe nome e sobrenome e um WhatsApp válido com DDD.";return}button.disabled=true;status.textContent='Preparando seu acesso…';try{const response=await fetch(central+'/api/trial',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...profile,email,confirm,account:true})});const data=await response.json();if(response.ok&&data.status==='activated'){status.textContent='Licença de 48 horas ativada! Válida até '+new Date(data.expires_at).toLocaleString('pt-BR');const a=document.createElement('a');a.className='btn';a.href='https://robotradermagico.com.br/download.html';a.textContent='Baixar RTM';fields.append(a)}else if(data.status==='registered'){status.textContent='Este e-mail já foi registrado. Consulte sua licença no RTM.'}else if(data.status==='rate_limited'){status.textContent='Limite diário de solicitações atingido.'}else{status.textContent='Não foi possível liberar um novo teste. Consulte o suporte.'}}catch{status.textContent='Não foi possível concluir. Tente novamente mais tarde.'}finally{button.disabled=false}};$('dialog p').after(form);modal.showModal()};
+const trialButton=document.getElementById('trial-start');if(trialButton)trialButton.onclick=()=>{document.getElementById('rtm-order-form')?.remove();$('dialog h2').textContent='48 horas grátis';$('dialog p').textContent='Você já possui conta IQ Option?';const form=document.createElement('form');form.id='rtm-order-form';form.style.cssText='display:grid;gap:12px;margin:16px 0';form.innerHTML='<label><input type="radio" name="account" value="yes" required> Sim, já tenho conta</label><label><input type="radio" name="account" value="no"> Não, preciso criar uma conta</label><div id="trial-fields"></div>';const fields=form.querySelector('#trial-fields');form.onchange=()=>{const choice=new FormData(form).get('account');if(choice==='no'){fields.innerHTML='<a class="btn" target="_blank" rel="noopener noreferrer" href="https://affiliate.iqoption.net/redir/?aff=332498&aff_model=revenue&afftrack=rtm">Criar conta IQ Option</a><p>Link de afiliado: podemos receber comissão.</p>'}else if(!fields.querySelector('input')){fields.innerHTML='<label>Nome completo<input name="nome" required maxlength="120" autocomplete="name"></label><label>WhatsApp com DDD<input type="tel" name="whatsapp" required maxlength="23" autocomplete="tel" placeholder="(35) 99999-9999"></label><small>Usamos seu nome e WhatsApp no cadastro e para confirmar a licença no Telegram. Use o mesmo número do Telegram.</small><label>E-mail IQ Option<input type="email" name="email" required maxlength="254"></label><label>Confirme seu e-mail<input type="email" name="confirm" required maxlength="254"></label><button class="btn" type="submit">Ativar 48 horas</button><p role="status"></p>';for(const input of fields.querySelectorAll('input'))input.style.cssText='display:block;width:100%;padding:12px;margin:6px 0;background:#101b2b;color:white;border:1px solid #43536a;border-radius:8px'}};form.onsubmit=async e=>{e.preventDefault();const f=new FormData(form),email=String(f.get('email')).trim().toLowerCase(),confirm=String(f.get('confirm')).trim().toLowerCase(),status=fields.querySelector('[role=status]'),button=fields.querySelector('button');if(email!==confirm){status.textContent='Os e-mails precisam ser iguais.';return}const profile=rtmProfile(Object.fromEntries(f));if(!profile){status.textContent="Informe nome e sobrenome e um WhatsApp válido com DDD.";return}button.disabled=true;status.textContent='Preparando seu acesso…';try{const response=await fetch(central+'/api/trial',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...profile,email,confirm,account:true})});const data=await response.json();if(response.ok&&data.status==='activated'){status.textContent='Licença de 48 horas ativada! Válida até '+new Date(data.expires_at).toLocaleString('pt-BR');const a=document.createElement('a');a.className='btn';a.href='https://robotradermagico.com.br/download.html';a.textContent='Baixar RTM';fields.append(a);if(Number.isFinite(Date.parse(data.expires_at))){const cert=document.createElement('a');cert.className='btn';cert.download='RTM-Certificado-48h.pdf';cert.textContent='Baixar certificado (PDF)';const url=URL.createObjectURL(certificatePDF({nome:profile.nome,email,plan:'trial',activated:new Date(Date.parse(data.expires_at)-172800000).toISOString(),expires:data.expires_at,mode:'production'}));cert.href=url;fields.append(cert);modal.addEventListener('close',()=>URL.revokeObjectURL(url),{once:true})}}else if(data.status==='registered'){status.textContent='Este e-mail já foi registrado. Consulte sua licença no RTM.'}else if(data.status==='rate_limited'){status.textContent='Limite diário de solicitações atingido.'}else{status.textContent='Não foi possível liberar um novo teste. Consulte o suporte.'}}catch{status.textContent='Não foi possível concluir. Tente novamente mais tarde.'}finally{button.disabled=false}};$('dialog p').after(form);modal.showModal()};
 
 async function postOrder(path,body){
  const res=await fetch(central+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(18000)});
@@ -150,6 +151,7 @@ async function showOrder(ref){
    $('dialog h2').textContent=(data.mode==='test'?'Teste • ':'Pedido • ')+(data.plan==='vitalicio'?'Vitalício':data.plan||'RTM');
    msg.textContent=states[data.state]||'Aguardando confirmação.';
    if((data.state==='active'&&data.mode==='production')||(data.state==='owner_active'&&data.mode==='test')){
+    try{data.nome=data.nome||sessionStorage.getItem('rtm-cert:'+ref)}catch{}
     renderActivation(data,box,msg);return;
    }
    if(!['pending','processing','retry'].includes(data.state))return;
@@ -161,8 +163,8 @@ async function showOrder(ref){
 }
 showOrder(new URLSearchParams(location.search).get('rtm'));
 function licenseDetails(d){
- const date=x=>new Date(x).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'}).replace(',','');
- return {plan:({vitalicio:'Vitalícia',mensal:'Mensal',quinzenal:'Quinzenal',semanal:'Semanal'})[d.plan],start:d.activated?date(d.activated):'Não informada',end:d.expires?date(d.expires):'Sem vencimento',test:d.mode==='test'};
+ const date=x=>new Date(x).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'medium'}).replace(',','');
+ return {plan:({vitalicio:'Vitalício',mensal:'Mensal',quinzenal:'Quinzenal',semanal:'Semanal'})[d.plan],start:d.activated?date(d.activated):'Não informada',end:d.expires?date(d.expires):'Sem vencimento',test:d.mode==='test'};
 }
 function certificatePDF(d){
  const {plan,start,end,test}=licenseDetails(d);
@@ -171,7 +173,7 @@ function certificatePDF(d){
  let s='';
  const rect=(x,y,w,h,c)=>s+=c+' rg '+x+' '+y+' '+w+' '+h+' re f\n';
  function label(x,y,size,txt,font=1,c=navy){
-  const hex=Array.from(String(txt),a=>a.charCodeAt(0).toString(16).padStart(2,'0')).join('');
+  const hex=Array.from(String(txt),a=>(a==='’'?146:a.charCodeAt(0)<=255?a.charCodeAt(0):63).toString(16).padStart(2,'0')).join('');
   s+=c+' rg BT /F'+font+' '+size+' Tf '+x+' '+y+' Td <'+hex+'> Tj ET\n';
  }
  function ring(x,y,r,width){
@@ -187,24 +189,30 @@ function certificatePDF(d){
  label(566,541,11,'RTM   /   OFICIAL PREMIUM',2,'0.50 0.79 1');
  label(566,518,11,test?'TESTE  |  SEM VALOR COMERCIAL':'REGISTRO DE ATIVAÇÃO',2,white);
  label(54,418,37,'Certificado de licença',2);
- label(55,386,15,'O RTM certifica a ativação da licença de uso do Robô Trader Mágico para a conta abaixo.',1,gray);
- rect(54,287,734,74,pale);
- label(70,337,10,'CONTA VINCULADA',2,blue);
- const chunks=d.email.match(/.{1,78}/g);
- chunks.forEach((part,i)=>label(70, chunks.length===1?308:325-i*10,chunks.length===1?Math.min(18,680/part.length):9,part,2));
- for(const [x,k,v] of [[55,'LICENÇA',plan],[282,'ATIVAÇÃO  /  BRASÍLIA',start],[560,'VALIDADE',end]]){
-  label(x,254,10,k,2,blue);label(x,228,18,v,2);
+ label(55,387,14,'Este documento registra a licença de uso do Robô Trader Mágico vinculada à conta abaixo.',1,gray);
+ rect(54,277,734,88,pale);
+ label(70,345,10,'TITULAR DA LICENÇA',2,blue);
+ const name=String(d.nome||'Conta vinculada ao e-mail').trim();
+ const fit=(y,value,size,font)=>{
+  const parts=String(value).match(/.{1,86}/gu)||[];
+  parts.forEach((part,i)=>label(70,y-i*10,parts.length>1?9:Math.min(size,695/part.length),part,font));
+ };
+ fit(321,name,21,2);fit(298,d.email,14,1);
+ const expired=d.expires&&Date.parse(d.expires)<=Date.now();
+ const status=test?'TESTE':expired?'VENCIDA':'ATIVA';
+ for(const [x,k,v] of [[55,'PLANO',d.plan==='trial'?'Teste gratuito (48h)':plan],[282,'ATIVAÇÃO  /  BRASÍLIA',start],[560,'VENCIMENTO  /  BRASÍLIA',end]]){
+  label(x,249,10,k,2,blue);label(x,224,17,v,2);
  }
  rect(54,201,734,1,'0.80 0.85 0.92');
- label(55,167,10,'OPERAÇÃO MERCADO PAGO',2,gray);label(55,147,14,d.payment,2);
- label(55,118,10,'IDENTIFICADOR DO PEDIDO',2,gray);label(55,100,11,d.order);
- label(419,135,25,'RTM Oficial',3,blue);rect(404,123,154,1,gray);
- label(412,106,10,'Assinatura institucional',1,gray);
+ label(55,169,10,'SITUAÇÃO DA LICENÇA',2,gray);label(55,147,15,status,2,navy);
+ label(55,118,10,'SUPORTE RTM',2,gray);label(55,99,13,'robotradermagico.com.br',2);
+ label(406,135,25,'RTM Oficial',3,blue);rect(389,123,168,1,gray);
+ label(417,106,10,'Robô Trader Mágico',1,gray);
  ring(708,137,59,1.7);ring(708,137,54,0.7);
  label(685,159,10,'LICENÇA',2,blue);label(679,129,27,'RTM',2,blue);
- label(691,109,10,test?'TESTE':'ATIVA',2,blue);
+ label(expired&&!test?684:691,109,10,status,2,blue);
  rect(54,72,734,1,'0.80 0.85 0.92');
- label(55,45,10,test?'Documento de simulação. Não comprova pagamento real.':'Registro da ativação na data indicada. O acesso depende da situação atual da licença.',1,gray);
+ label(55,45,10,test?'Documento de simulação. Não comprova pagamento real.':'Para acessar o RTM, use o e-mail indicado acima. O acesso depende da validade da licença.',1,gray);
  const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count 1 /Kids [3 0 R] >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> /XObject << /Logo 7 0 R >> >> /Contents 8 0 R >>',
  ...['Helvetica','Helvetica-Bold','Times-BoldItalic'].map(f=>'<< /Type /Font /Subtype /Type1 /BaseFont /'+f+' /Encoding /WinAnsiEncoding >>'),
  '<< /Type /XObject /Subtype /Image /Width 580 /Height 149 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+logo.length+' >>\nstream\n'+logo+'\nendstream','<< /Length '+s.length+' >>\nstream\n'+s+'endstream'];

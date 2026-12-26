@@ -11,6 +11,7 @@ const config={
  depoimentos:[], // {nome:"",texto:""}
  perguntas:[
  ["Como começo a usar o RTM?","Escolha seu plano diretamente no site. Até 31/12/2026, novos clientes podem solicitar 24 horas grátis; a partir de 01/01/2027, a promoção estará encerrada. A licença é vinculada ao e-mail da sua conta IQ Option. Nunca envie sua senha ao atendimento."],
+ ["Como acesso o RTM pelo Android?","O acesso Web no Android está em fase de liberação e é exclusivo de clientes com licença paga ativa. O teste gratuito é destinado à versão Windows. A integração atual é com a IQ Option; Exnova está prevista para breve."],
  ["Posso testar em conta de demonstração?","Sim. Com a licença ativa, selecione a conta de demonstração para conhecer os controles e acompanhar operações com saldo virtual."],
  ["O que posso configurar?","Nos primeiros sete dias, o RTM usa configurações iniciais mais conservadoras. Depois, você pode personalizar o valor das entradas e os limites de ganho e perda."],
  ["Qual é a diferença entre os planos?","O período de acesso. As licenças de 7, 15 e 30 dias têm prazo definido. A vitalícia não tem vencimento."],

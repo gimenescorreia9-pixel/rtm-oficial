@@ -1,0 +1,343 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#202a32"><title>RTM | Demonstração interativa</title><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><style>
+:root{color-scheme:dark;--bg:#1c202c;--side:#202a32;--panel:#232b38;--line:#384352;--muted:#a5aab6;--orange:#ff8500;--green:#32d785;--red:#ff565d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f6f8;font:15px 'Segoe UI',system-ui,sans-serif}button,select,input{font:inherit}button{cursor:pointer;color:white;border:0;border-radius:10px;padding:12px;background:#343c48;font-weight:600}button:hover:not(:disabled){filter:brightness(1.15)}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--orange);outline-offset:2px}.shell{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100dvh}.sidebar{padding:20px;display:flex;flex-direction:column;background:var(--side);border-right:1px solid #35404a;gap:15px;position:sticky;top:0;height:100dvh}.brand{display:flex;gap:10px;align-items:center;margin:6px 0 15px}.brand strong{font-size:26px;letter-spacing:2px;background:linear-gradient(#fff,#8fa1b5,#fff);background-clip:text;color:transparent}.brand small{display:block;color:#e3e6eb;font-size:11px;font-weight:600;letter-spacing:.35px}.mark{display:flex;gap:4px;align-items:center;height:45px;padding:5px;transform:rotate(-9deg)}.mark i{width:7px;height:22px;background:#ec5261;position:relative;border-radius:1px}.mark i:after{content:"";position:absolute;left:3px;top:-6px;bottom:-6px;border-left:1px solid currentColor;color:inherit}.mark i:nth-child(2){height:29px;background:#35d987;color:#35d987;transform:translateY(4px)}.mark i:nth-child(3){height:20px;background:#35d987;color:#35d987;transform:translateY(-7px)}nav{display:flex;flex-direction:column;gap:6px}nav button{background:transparent;text-align:left;padding:11px 12px;font-size:14px}nav button.active{background:var(--orange)}nav span{display:inline-block;width:25px;font-size:17px}.sidebottom{margin-top:auto;display:grid;gap:10px}.clock{font-size:23px;font-variant-numeric:tabular-nums;font-weight:700}.sub,.muted{color:var(--muted);font-size:13px}.status{color:var(--green);font-weight:600}.smallbox{padding:13px;border:1px solid var(--line);border-radius:10px;line-height:1.65}.outline{border:1px solid #25cc45;background:transparent}.green{background:#25cc45;color:#13241b}.orange{background:var(--orange)}main{min-width:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 44%,#263442 0%,#1c202c 65%)}header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 24px;background:#19232b;border-bottom:1px solid var(--line);min-height:70px}header .heading{display:flex;align-items:center;gap:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#a5aab6;margin-right:7px}.running .dot{background:var(--green);box-shadow:0 0 12px var(--green)}.values{display:flex;align-items:center;gap:22px}.values div{display:grid;gap:3px;white-space:nowrap}.values strong{color:var(--green);font-size:17px}.values select{padding:6px 8px;max-width:110px}.banner{background:#382d20;color:#ffcf93;border-bottom:1px solid #68492e;padding:10px 24px;font-size:13px;font-weight:700;text-align:center}.content{padding:22px 28px;flex:1;max-width:1450px;width:100%;margin:auto}.screen{display:none}.screen.active{display:block}.homeTop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.homeTop h1{font-size:19px;margin:0}.feed{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}.feed b{color:#f3f4f6}.chartbox{position:relative;border:1px solid #374451;background:#17202a;border-radius:12px;overflow:hidden;margin-top:18px}.charthead{padding:12px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #303c48;gap:10px;flex-wrap:wrap}.charthead strong{font-size:17px}.charthead span{color:var(--muted);font-size:12px}.charthead .price{color:#e5edf5;font-variant-numeric:tabular-nums;font-size:16px;font-weight:600}canvas{display:block;width:100%;height:220px;touch-action:pan-y}.stage{text-align:center;position:relative;padding:24px 0 16px}.radar{width:132px;height:132px;margin:0 auto 15px;position:relative;border-radius:50%;background:repeating-radial-gradient(circle at center,transparent 0 17px,#417b64 18px,transparent 19px 27px),linear-gradient(90deg,transparent 49.5%,#417b64 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,#417b64 50%,transparent 50.5%),#10242e;border:8px solid #dca35d;box-shadow:0 0 0 3px #362719,0 0 18px #38d38a22,inset 0 0 20px #101820;transform:translateX(-12px)}.radar:after{content:"";position:absolute;width:81px;height:18px;background:linear-gradient(#64727f,#1b232f,#364554);border-radius:12px;transform:rotate(45deg);top:109px;left:91px;z-index:-1}.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg 290deg,#27dc8655 359deg);transform:rotate(0deg)}.running .sweep{animation:spin 2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.radar .dots{position:absolute;inset:30px;font-size:26px;color:#3af595;letter-spacing:6px}.stage h2{font-size:19px;font-weight:600;margin:18px 0 4px}.stage p{font-size:13px;margin:0 0 14px;color:var(--muted)}.toggle{width:min(100%,270px);padding:15px;background:linear-gradient(180deg,#35dc63,#1cad40);color:white;box-shadow:0 4px 15px #29d45822}.running .toggle{background:#ff8500}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:4px 0 0}.metric{background:#222c37;border:1px solid #374451;border-radius:10px;padding:13px;display:grid;gap:5px}.metric b{font-size:15px}.metric small{font-size:12px;color:var(--muted)}h1{font-size:25px;margin:0 0 16px}.panel{background:#222c37;border:1px solid #384452;border-radius:12px;padding:18px;margin:14px 0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:grid;gap:6px;font-size:13px;color:var(--muted)}input,select{width:100%;border:1px solid #424855;background:#303540;color:white;border-radius:10px;padding:12px;min-width:0}input[type=checkbox]{width:auto;accent-color:var(--orange)}.check{display:flex;align-items:center;gap:8px;margin:16px 0}.formfoot{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}.tableWrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;min-width:530px}th,td{text-align:left;padding:13px;border-bottom:1px solid #394555}th{background:#273441;color:#c2cbd8}td{color:var(--muted)}.empty{text-align:center;padding:35px 10px}.helpgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.helpgrid .panel{margin:0}footer{text-align:center;background:#171b25;color:#8b91a0;font-size:12px;padding:12px}.mobileBrand{display:none}#toast{position:fixed;bottom:22px;right:20px;z-index:8;background:#263442;border:1px solid #32d785;border-radius:10px;padding:12px 18px;max-width:calc(100% - 40px);box-shadow:0 10px 25px #0006}#toast[hidden]{display:none}
+@media(max-width:780px){.shell{display:flex;flex-direction:column}.sidebar{position:static;height:auto;padding:12px 14px;gap:8px;border:0}.brand{margin:0 0 4px}.brand strong{font-size:22px}.mark{height:38px}.sidebottom{display:none}nav{flex-direction:row;overflow-x:auto;gap:5px;scrollbar-width:none}nav button{text-align:center;flex:0 0 auto;padding:10px;font-size:13px}nav span{width:auto;margin-right:4px}header{padding:12px 15px;flex-wrap:wrap;gap:8px}.values{gap:14px;justify-content:space-between;width:100%}.values strong{font-size:16px}.values select{font-size:13px}.banner{padding:9px 12px;font-size:12px}.content{padding:18px 14px}.chartbox{margin-top:12px}canvas{height:190px}.stage{padding:21px 0 13px}.radar{width:104px;height:104px;border-width:6px}.radar:after{width:60px;height:14px;top:81px;left:71px}.radar .dots{inset:18px}.summary{gap:7px}.metric{padding:10px}.metric b{font-size:13px}.metric small{font-size:11px}.fields{gap:11px}.field{font-size:12px}.panel{padding:14px}.helpgrid{grid-template-columns:1fr}footer{padding:12px 16px}#toast{bottom:16px}}@media(max-width:390px){.values{gap:7px}.values strong{font-size:14px}.values select{max-width:91px}.fields{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr}.summary .metric:last-child{grid-column:span 2}}
+
+/* RTM — painel compacto, com controle pela lupa. As demais abas rolam internamente. */
+html,body{height:100%;overflow:hidden}
+.shell{height:100dvh;min-height:0;overflow:hidden}
+.sidebar{height:100%;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:clamp(10px,1.4vw,20px);gap:10px}
+.brand{flex-shrink:0;margin:2px 0 8px}
+nav{flex-shrink:0;gap:4px}
+nav button{min-height:40px;padding:9px 11px}
+.sidebottom{gap:7px}
+.sidebottom .smallbox{padding:9px;line-height:1.35}
+.sidebottom button{padding:10px}
+main{height:100%;min-height:0;overflow:hidden}
+header{flex-shrink:0;min-height:0;padding:12px 22px}
+.banner{flex-shrink:0;padding:7px 12px;line-height:1.25}
+.content{min-height:0;flex:1;overflow:auto;padding:12px 24px;margin:0 auto}
+.content:has(#home.active){overflow:hidden}
+#home.active{height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(64px,1fr) auto auto;gap:10px}
+.homeTop h1{font-size:18px}
+.chartbox{min-height:0;height:100%;display:flex;flex-direction:column;margin:0}
+.charthead{flex-shrink:0;padding:8px 12px}
+canvas{flex:1 1 0;min-height:0;height:0!important;width:100%;touch-action:none}
+.stage{padding:4px 0 0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.lens-button{--lens-size:clamp(76px,15dvh,130px);position:relative;width:calc(var(--lens-size) + 34px);height:calc(var(--lens-size) + 14px);padding:0;margin:0;background:transparent;border:0;border-radius:50%;box-shadow:none;display:grid;place-items:start center;touch-action:manipulation}
+.lens-button:hover:not(:disabled){background:transparent;filter:brightness(1.13)}
+.lens-button:active{scale:.97}
+.lens-button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.lens-button .radar{display:block;width:var(--lens-size);height:var(--lens-size);border-width:clamp(5px,1dvh,8px);margin:0;transform:translateX(-8px);isolation:isolate}
+.lens-button .radar:after{width:57%;height:14%;top:83%;left:77%;transform-origin:12% 50%}
+.lens-button .dots{inset:22%;font-size:clamp(15px,2.8dvh,25px);letter-spacing:4px;line-height:1.25}
+.lens-button .sweep{opacity:.22}
+.running .lens-button .sweep{opacity:1;animation:spin 1.8s linear infinite}
+.running .lens-button .radar{animation:lens-scan 3s ease-in-out infinite}
+.running .lens-button .dots{animation:signal-pulse 1.8s ease-in-out infinite}
+@keyframes lens-scan{0%,100%{transform:translate(-8px,0) rotate(-4deg)}50%{transform:translate(3px,0) rotate(4deg)}}
+@keyframes signal-pulse{0%,100%{opacity:.65}50%{opacity:1}}
+.stage h2{font-size:clamp(15px,2.2dvh,19px);margin:0;line-height:1.2}
+.stage p{font-size:12px;margin:0;line-height:1.3}
+.stage .lens-hint{color:var(--orange);font-weight:600}
+.running .lens-hint{color:#ffb163}
+.summary{grid-template-columns:repeat(3,minmax(0,1fr));margin:0;gap:7px}
+.summary .metric:last-child{grid-column:auto}
+.metric{padding:7px 10px;gap:3px}
+.metric b{font-size:14px}
+.metric small{font-size:12px}
+footer{flex-shrink:0;padding:5px 8px;font-size:11px}
+.official-link{display:inline-block;color:#ffb163;text-decoration:none;font-weight:600;margin-right:12px}
+.official-link:hover{text-decoration:underline}
+@media(max-height:720px) and (min-width:781px){.sidebar{gap:5px;padding:8px 12px}.brand{margin:0}.mark{height:35px}.brand strong{font-size:22px}nav button{min-height:34px;padding:6px 9px}.sidebottom{gap:5px}.sidebottom button{padding:7px}.clock{font-size:19px}.sidebottom .smallbox{padding:6px}.content{padding:8px 15px}#home.active{gap:6px}.lens-button{--lens-size:clamp(70px,13dvh,106px)}}
+@media(max-width:780px){
+.shell{height:100dvh;display:flex;flex-direction:column}
+.sidebar{flex-shrink:0;height:auto;max-height:none;overflow:visible;padding:6px 10px;gap:3px}
+.brand{margin:0;gap:5px}.brand strong{font-size:19px}.brand small{font-size:9px}.mark{height:28px;scale:.8;padding:1px}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;overflow:visible}
+nav button{font-size:10px;padding:5px 1px;min-height:38px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:2px}
+nav span{font-size:12px;margin:0}
+main{height:auto;flex:1}
+header{padding:6px 10px;gap:4px;min-height:0}
+header .heading{gap:6px;font-size:12px}.heading .sub{font-size:11px}
+.values{gap:6px;width:100%;justify-content:space-between}
+.values div{gap:1px}.values .sub{font-size:10px}.values strong{font-size:clamp(12px,3.6vw,16px)}
+.values select{padding:4px 6px;width:auto;min-height:29px;max-width:80px;font-size:12px}
+.banner{font-size:10px;padding:5px 8px}
+.content{padding:7px 9px}
+#home.active{gap:6px;grid-template-rows:auto minmax(60px,1fr) auto auto}
+.homeTop{gap:3px}.homeTop h1{font-size:14px}.feed{font-size:10px;gap:3px}
+.charthead{padding:5px 7px;gap:3px}.charthead strong{font-size:13px}.charthead .price{font-size:12px}.charthead span{font-size:10px}
+#feedState{width:100%;text-align:right}
+.stage{gap:2px;padding:1px 0 0}.lens-button{--lens-size:clamp(66px,13dvh,106px)}.stage p{font-size:11px}
+.metric{padding:5px 5px;gap:2px}.metric small{font-size:10px}.metric b{font-size:12px}
+footer{display:none}
+}
+@media(max-height:520px) and (orientation:landscape){
+.shell{display:grid;grid-template-columns:150px minmax(0,1fr)}
+.sidebar{height:100%;padding:5px;overflow:auto}
+.brand{margin:0}.brand strong{font-size:17px}.brand small{font-size:8px}
+nav{display:flex;flex-direction:column;gap:2px}nav button{min-height:30px;font-size:11px;text-align:left;justify-content:flex-start;padding:4px 6px}
+.sidebottom{display:none}
+main{height:100%}header{padding:5px 8px;flex-wrap:nowrap}.values{width:auto;gap:9px}.values strong{font-size:12px}
+.content{padding:5px 8px}
+#home.active{grid-template-columns:minmax(0,1fr) minmax(130px,30%);grid-template-rows:auto minmax(50px,1fr) auto;gap:5px}
+.homeTop{grid-column:1/-1}.chartbox{grid-column:1;grid-row:2}.stage{grid-column:2;grid-row:2;justify-content:center}
+.summary{grid-column:1/-1;grid-row:3}.lens-button{--lens-size:clamp(60px,22dvh,100px)}
+footer{display:none}
+}
+@media(max-width:780px) and (max-height:550px) and (orientation:portrait){
+.brand .mark{height:23px}.brand strong{font-size:16px}.sidebar{padding:4px 8px}
+nav button{min-height:31px}.heading .sub{display:none}.content{padding:4px 7px}
+.lens-button{--lens-size:62px;height:72px}.stage h2{font-size:13px}.stage p{font-size:10px}
+.metric{padding:3px 5px}.charthead{padding:3px 6px}
+}
+@media(prefers-reduced-motion:reduce){.running .lens-button .radar,.running .lens-button .dots{animation:none}.running .lens-button .sweep{animation:spin 5s linear infinite}}
+
+
+.chart-empty{flex:1;display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:15px}
+.auth-overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#151c25;padding:16px;overflow:auto}
+.auth-overlay[hidden]{display:none}
+.auth-card{width:min(440px,100%);border:1px solid var(--line);border-radius:14px;background:#202a32;padding:24px;display:grid;gap:13px;box-shadow:0 18px 60px #0006}
+.auth-card h1{margin:0;font-size:22px}.auth-card label{display:grid;gap:5px;font-size:13px;color:#cbd5e1}
+.auth-card p{margin:0;line-height:1.4}.auth-card input:disabled{opacity:.65}
+#authFeedback{min-height:20px;color:#ffd092;font-size:13px}
+.auth-card button{min-height:44px}
+.auth-card input{font-size:16px}
+#refreshAccount{background:#333b46;padding:8px 10px;white-space:nowrap}
+
+.auth-overlay{background:#1c202c}
+.auth-layout{width:min(100%,900px);min-height:min(580px,90dvh);display:grid;grid-template-columns:280px minmax(0,1fr);background:#1c202c;box-shadow:0 15px 60px #0007;border:1px solid #384352;border-radius:13px;overflow:hidden}
+.auth-side{padding:22px 20px;background:#222c37;display:flex;flex-direction:column;align-items:center;gap:14px}
+.auth-side .brand{justify-content:center;flex-wrap:wrap}.auth-tag{font-size:13px;color:#b7c0ca;text-align:center}
+.auth-art{flex:1;min-height:130px;display:grid;place-items:center}.auth-art .radar{scale:.9}.auth-art .sweep{animation:spin 5s linear infinite}
+.auth-activate{width:100%;color:#fff}.auth-activate p{color:#c5cbd5;line-height:1.6}
+.auth-card{width:100%;max-width:none;box-shadow:none;border:0;border-radius:0;padding:30px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:transparent;text-align:center}
+.auth-card h1{font-size:26px}.auth-card>input,.auth-card>select,.auth-card>button{width:min(340px,100%);height:48px}.auth-card>button{height:44px}
+.auth-card .terms-row{display:flex;align-items:center;justify-content:center;gap:3px;font-size:13px}.terms-row label{display:flex;align-items:center;gap:5px;color:#f5f6f8}.terms-row input{width:17px;height:17px}.terms-row button{background:transparent;color:#ff9b29;font-size:13px;padding:0;text-decoration:underline}
+.auth-foot,.auth-note{max-width:340px;font-size:11px;color:#a5aab6}.auth-note{color:#ffcf93}.register-link{color:#ff9b29;font-size:13px;text-decoration:none}
+#authFeedback{max-width:340px;white-space:normal}
+#termsDialog{max-width:min(520px,calc(100vw - 24px));max-height:85dvh;background:#202733;color:white;border:1px solid #566171;border-radius:13px;padding:18px}#termsDialog::backdrop{background:#0008}.terms-body{max-height:50dvh;overflow:auto;color:#d5dbe5;font-size:14px}
+@media(max-width:660px){.auth-layout{grid-template-columns:1fr;width:min(420px,100%);min-height:0}.auth-side{padding:12px;gap:0}.auth-side .brand{margin:0}.auth-tag{margin:3px 0}.auth-art,.auth-activate{display:none}.auth-card{padding:22px 15px}.auth-card h1{font-size:22px}.auth-card>input,.auth-card>select{height:44px}}
+
+#marketChart[hidden],#chartEmpty[hidden]{display:none!important}
+.manual-actions{display:flex;gap:12px;justify-content:center;margin:8px auto 0;max-width:420px}
+.manual-actions button{flex:1;min-height:44px;font-weight:800;letter-spacing:.7px;border:1px solid #ffffff25}
+#manualCall{background:linear-gradient(180deg,#2fcb7f,#188650)}
+#manualPut{background:linear-gradient(180deg,#e45462,#a82439)}
+#manualFeedback{font-size:12px;min-height:18px;color:var(--muted);text-align:center;margin:4px 0}
+
+#home.active{grid-template-rows:auto minmax(0,1fr) auto}
+#home.active .stage{justify-content:center;min-height:0;gap:9px}
+#home.active .lens-button{--lens-size:clamp(105px,26dvh,210px)}
+#home.active .stage h2{font-size:clamp(17px,2.8dvh,25px)}
+#home.active .stage p{font-size:clamp(12px,2dvh,15px)}
+#marketActivity{display:grid;gap:4px;justify-items:center;margin-top:5px;color:var(--muted);font-size:12px}
+@media(max-height:520px) and (orientation:landscape){#home.active{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}#home.active .stage{grid-column:1;grid-row:2;gap:3px}#home.active .lens-button{--lens-size:clamp(60px,21dvh,110px)}#marketActivity{gap:1px}}
+#tradeResult{display:grid;grid-template-columns:1fr;justify-items:center;gap:4px;padding:8px 16px;margin:4px 0;border:1px solid var(--line);border-radius:10px;background:#17232c;min-width:220px;max-width:100%}
+#tradeResult[hidden]{display:none}#tradeResult strong{font-size:clamp(24px,4.5dvh,42px);line-height:1.1;font-variant-numeric:tabular-nums}
+#tradeResult .trade-meta{font-size:12px;color:var(--muted)}.money-win{color:var(--green)!important}.money-loss{color:var(--red)!important}.money-neutral{color:#c5ccd6!important}
+@media(max-height:520px){#tradeResult{padding:3px 10px;gap:2px}#tradeResult strong{font-size:20px}#tradeResult .trade-meta{font-size:10px}}
+
+#tradeResult{background:none;border:0;box-shadow:none}#stage:has(#tradeResult[data-active="true"]) .lens-button{display:grid;place-items:center;width:auto;height:auto;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:10px;box-shadow:none;background:var(--panel)}#stage:has(#tradeResult[data-active="true"]) .lens-button .radar{display:none}#stage:has(#tradeResult[data-active="true"]) .lens-button::before{content:"Pausar operações";font-weight:600}#stage:has(#tradeResult[data-active="true"]) #tradeResult{order:-1}#tradeResult[data-active="true"]{margin:24px 0}#stage:has(#tradeResult[data-active="true"]) #lensHint{display:none}
+
+/* Campo visual contínuo do RTM: gráfico ilustrativo sem moldura, operação no centro. */
+#home.active .stage{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-content:stretch;align-items:stretch;gap:8px;min-height:0;position:relative}
+.visual-field{position:relative;min-height:0;isolation:isolate;overflow:hidden;display:grid;place-items:center}
+#scanCanvas{position:absolute;inset:0;width:100%;height:100%!important;display:block;pointer-events:none;transition:opacity .5s}
+.visual-label{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);font-size:10px;color:#b5bdca;white-space:nowrap;opacity:.8}
+.analysis-signal{position:absolute;top:9px;right:7px;padding:6px 10px;border-radius:7px;background:#17232de8;font-size:12px;font-weight:600;max-width:95%}
+.analysis-signal[hidden],.visual-label[hidden]{display:none}
+.stage-controls{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+#home.active .stage-controls h2{font-size:clamp(16px,2.6dvh,23px);margin:0}
+#toggle{background:#ff8500;color:#141d25;min-height:44px;padding:9px 22px;min-width:180px;box-shadow:0 4px 16px #0003}
+#stage.running #toggle{background:#303a46;color:#ffb163;border:1px solid #8c633a}
+#stage #lensHint{color:inherit;font-size:14px}
+#stageDetail{max-width:100%;overflow-wrap:anywhere;line-height:1.3}
+#marketActivity{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 13px;color:#b5bdca;font-size:12px;margin:0}
+#tradeResult{position:relative;z-index:2;background:transparent;border:0;box-shadow:none;padding:0 10px;margin:0!important;min-width:0;width:100%;text-shadow:0 3px 22px #10141d;gap:10px;align-self:center}
+#tradeResult strong{font-size:clamp(36px,9vw,82px);letter-spacing:-.045em;line-height:1.05}
+#tradeResult .trade-meta{font-size:clamp(12px,2dvh,16px);color:#d4dbe3}
+.trade-time{font-size:clamp(20px,3.5dvh,33px);font-variant-numeric:tabular-nums;color:#dce4ee}
+#visualField.show-trade #scanCanvas{opacity:0}
+#visualField.show-trade .visual-label,#visualField.show-trade .analysis-signal{display:none}
+#stage:has(#tradeResult[data-active="true"]) #lensHint{display:inline}
+@media(max-width:780px){.visual-field{width:100%}#home.active .stage{gap:4px}.stage-controls{gap:4px}#toggle{min-height:44px;width:min(100%,290px)}#marketActivity{font-size:11px}#stageDetail{font-size:11px!important}.visual-label{font-size:9px}.analysis-signal{font-size:10px}#tradeResult{gap:7px}}
+@media(max-height:520px){#home.active .stage{gap:3px}.stage-controls{gap:2px}#toggle{min-height:36px;padding:5px 12px}#tradeResult strong{font-size:clamp(28px,11dvh,52px)}#tradeResult{gap:3px}.visual-label{bottom:2px}.trade-time{font-size:16px}}
+
+/* RTM Premium — cores da marca, sem molduras no campo de pesquisa. */
+:root{--bg:#101a1c;--side:#152525;--panel:#1b3030;--line:#31504b;--muted:#abc3bd;--orange:#e9a64a;--green:#53e3a0;--red:#ff717c}
+body{background:var(--bg);color:#ecf8f2}
+main{background:radial-gradient(ellipse at 50% 44%,#234a3e 0%,#142b28 40%,#101b1e 79%)}
+.sidebar{background:linear-gradient(165deg,#173229,#132325 65%,#162a29);border-color:#305046}
+header{background:#142823;border-color:#2d4d40}
+nav button.active{background:linear-gradient(135deg,#e9a64a,#c97d31);color:#17241f;box-shadow:0 4px 18px #0002}
+nav button:hover:not(.active){background:#24443c}
+.values{gap:clamp(8px,1.5vw,22px)}.values strong{color:var(--green)}.values .sub{color:#b7d4c8}
+.panel,.metric{background:#18322e;border-color:#355b50}
+input,select{background:#17312d;border-color:#497264}
+.auth-overlay{background:radial-gradient(ellipse at center,#204437,#101c1e 75%)}
+.auth-layout{background:#162d29;border-color:#38594e;box-shadow:0 20px 65px #0006}
+.auth-card>input,.auth-card>select{background:#203b35;border-color:#466458}
+.auth-card .muted{color:#b3ccc1}.orange{background:linear-gradient(130deg,#efb45c,#d58d35);color:#17251e}
+.auth-card a,.official-link{color:#f0bd72}
+#home.active{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0}
+#home.active .stage{grid-column:1;grid-row:1;grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:2px 0 14px}
+.stage-controls{gap:9px;padding:4px 0}
+#toggle{width:auto;min-width:190px;max-width:100%;min-height:48px;border-radius:28px;padding:11px 25px;background:linear-gradient(135deg,#5ce2a1,#2ab77b);border:1px solid #73f0bb;color:#102b21;box-shadow:0 6px 26px #1dcc8133}
+#toggle::before{content:"▶";margin-right:9px;font-size:12px}
+#stage.running #toggle{background:#203e35;color:#f2c982;border:1px solid #6c8a63;box-shadow:0 5px 18px #0003}
+#stage.running #toggle::before{content:"Ⅱ";font-size:16px}
+#stage:has(#tradeResult[data-active="true"]) .stage-controls h2{display:none}
+#stageDetail:empty{display:none}
+#tradeResult{color:#e8fff1}
+#tradeResult strong{font-size:clamp(36px,9vw,88px)}
+#visualField.show-trade{background:radial-gradient(ellipse at center,#315b492a,transparent 65%)}
+.visual-label{color:#b0cfc0}
+.analysis-signal{color:#d5f9e4;background:#183a31e8;border:1px solid #3a6652;border-radius:20px}
+footer{background:#10211f;color:#91b4a8}
+@media(max-width:780px){#home.active .stage{padding:0 0 9px;gap:5px}.stage-controls{gap:5px}#toggle{min-height:46px;min-width:0;width:min(100%,270px)}header{padding:8px 11px}.values{gap:8px}.visual-label{font-size:10px}}
+@media(max-height:520px){#home.active .stage{padding:0;gap:2px}.stage-controls{gap:2px}#toggle{min-height:36px;padding:5px 17px}#tradeResult strong{font-size:clamp(30px,11dvh,60px)}}
+
+/* Premium: composição central, área de ação com respiro e rodapé visível. */
+#headerState[data-connection="online"] .dot{background:var(--green);box-shadow:0 0 0 3px #53e3a01c,0 0 11px #53e3a06b}
+#headerState[data-connection="online"] #status{color:var(--green)}
+#headerState[data-connection="waiting"] .dot{background:#e9a64a;box-shadow:0 0 9px #e9a64a55}
+#headerState[data-connection="waiting"] #status{color:#f2c982}
+#headerState[data-connection="offline"] .dot{background:#9baea8;box-shadow:none}
+#home.active .stage{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(16px,2.8dvh,31px);padding:0 0 clamp(18px,5dvh,58px);min-height:0}
+#home.active .visual-field{flex:0 1 clamp(170px,42dvh,440px);width:min(100%,1100px);min-height:0;overflow:hidden}
+#home.active .stage-controls{flex:0 0 auto;align-items:center;width:100%;gap:clamp(10px,1.5dvh,16px);padding:0 0 4px}
+#home.active .stage-controls h2{font-size:clamp(17px,2.5dvh,24px);letter-spacing:-.02em;line-height:1.25}
+#home.active .visual-field.show-trade{flex-basis:clamp(160px,39dvh,405px)}
+#home.active .visual-label{bottom:3px}
+footer{display:block;flex-shrink:0;line-height:1.4;padding:12px 12px max(12px,env(safe-area-inset-bottom));border-top:1px solid #31504b80;font-size:11px;text-align:center}
+@media(max-width:780px){#home.active .stage{gap:clamp(12px,2.5dvh,23px);padding:0 0 clamp(12px,3.8dvh,38px)}#home.active .visual-field{flex-basis:clamp(138px,39dvh,370px)}#home.active .stage-controls{gap:12px}footer{font-size:10px;padding:10px 8px max(10px,env(safe-area-inset-bottom));}}
+@media(max-height:520px){#home.active .stage{gap:6px;padding:0 0 6px}#home.active .visual-field,#home.active .visual-field.show-trade{flex-basis:clamp(65px,35dvh,170px)}#home.active .stage-controls{gap:5px;padding:0}#home.active .stage-controls h2{font-size:14px}footer{font-size:9px;padding:4px 6px max(4px,env(safe-area-inset-bottom))}}
+
+.market-ticker{width:100%;overflow:hidden;padding:8px 16px;background:#1b2830;border-bottom:1px solid #314048;font-size:12px;color:#b7c8ce;min-height:32px}
+#tickerTrack{width:max-content;max-width:none;white-space:nowrap;animation:ticker 38s linear infinite}
+@keyframes ticker{0%,12%{transform:translateX(0)}100%{transform:translateX(-45%)}}
+@media(prefers-reduced-motion:reduce){#tickerTrack{animation:none;white-space:normal}}
+.market-notice{width:100%;padding:9px 12px;border-radius:8px;background:#4b2e61;color:#ead4ff;font-size:13px;text-align:center;line-height:1.4}
+.market-notice.otc{background:#4a242c;color:#ffc4ca;border:1px solid #9c4650}.market-notice[hidden]{display:none}
+.trade-value-row{display:flex;align-items:center;justify-content:center;gap:16px}.trade-ring{width:clamp(54px,10vw,80px);aspect-ratio:1;position:relative;flex:none}.trade-ring[hidden]{display:none}
+.trade-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.trade-ring circle{fill:none;stroke-width:5}.ring-track{stroke:#42555d}.ring-fill{stroke:#53e6a2;stroke-dasharray:100;stroke-dashoffset:0;stroke-linecap:round;transition:stroke-dashoffset .15s linear}.trade-ring .trade-time{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(12px,2.8vw,18px);font-weight:700}
+.trade-flags{display:flex;justify-content:center;align-items:center;gap:24px;font-size:clamp(32px,8vw,65px);width:min(100%,460px);min-height:48px;background:linear-gradient(90deg,#1e64ad35,#343c4700,#b7374833);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.trade-flags span{line-height:1.1}.trade-flags small{font-size:12px;color:#ffe16b}.profile-head,.month-bar,.page-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}.profile-head{margin-bottom:12px}.profile-head .field{flex:1}.profile-head a{font-size:12px;white-space:nowrap}.page-nav button{font-size:12px;padding:6px 12px}.page-nav{margin:5px 0}.month-bar input{max-width:47%;min-width:0}.license-info{color:#b5dfcb;padding:8px 0}#sessionLabel{font-size:11px;margin:0}#calendarCredit{font-size:10px;color:#a8b5c6;text-decoration:none}#ops.active{overflow:hidden;display:flex;flex-direction:column;gap:7px}#ops .tableWrap{overflow:hidden;min-height:0;flex:1}#ops table{table-layout:fixed;width:100%;min-width:0!important;font-size:12px}#ops td,#ops th{overflow-wrap:anywhere;padding:7px 4px}
+@media(max-width:780px){.market-ticker{padding:6px 8px;font-size:11px;min-height:28px}.market-notice{padding:7px;font-size:11px}.trade-flags{font-size:38px;min-height:36px}.trade-value-row{gap:10px}.trade-ring{width:55px}#ops table{font-size:10px}#ops td,#ops th{padding:5px 3px}#ops .summary{gap:5px}#ops .panel{padding:8px}#ops .metric{padding:6px}#home.active .visual-field{flex-basis:clamp(120px,33dvh,350px)}#home.active .stage{gap:8px;padding-bottom:10px}.profile-head a{white-space:normal}}
+
+.session-banner{align-self:stretch;text-align:center;padding:6px 10px;color:#acd5ff;background:#1a3044;border:1px solid #335777;border-radius:9px;font-size:12px;font-weight:600;line-height:1.25}.session-banner[hidden]{display:none}
+.market-notice.news{display:grid;gap:3px;text-align:left;border:1px solid #8656b4;background:linear-gradient(110deg,#382347,#302645);padding:9px 13px}.market-notice.news strong{color:#e5c5ff;font-size:13px;letter-spacing:.04em}.market-notice.news .news-time{color:#d3a6ff;font-weight:700}.market-notice[hidden]{display:none}
+#home.active .stage.goal-mode{justify-content:flex-start;gap:8px;padding-bottom:10px}#home.active .stage.goal-mode .visual-field{flex:1 1 auto;min-height:0;max-height:100%;width:100%;overflow:visible}#home.active .goal-mode .stage-controls{display:none}.goal-mode #scanCanvas,.goal-mode #visualLabel,.goal-mode #tradeResult,.goal-mode #analysisSignal{display:none!important}
+.goal-summary{width:min(100%,520px);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(5px,1.2dvh,14px);padding:clamp(8px,2dvh,24px) clamp(12px,3vw,28px);text-align:center;color:#eaf6ef;background:radial-gradient(ellipse at 50% 28%,#1b7b4b2b,transparent 70%);--goal:#4ee09b}.goal-summary[hidden]{display:none}.goal-summary.loss{--goal:#ff737d;background:radial-gradient(ellipse at 50% 28%,#b1344624,transparent 70%)}.goal-summary.limit{--goal:#79b9ff;background:radial-gradient(ellipse at 50% 28%,#27639d27,transparent 70%)}
+.goal-symbol{width:clamp(47px,9dvh,84px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(30px,6dvh,50px);font-weight:800;color:var(--goal);border:2px solid var(--goal);box-shadow:0 0 35px color-mix(in srgb,var(--goal) 22%,transparent);background:color-mix(in srgb,var(--goal) 10%,transparent)}
+.goal-summary h2{margin:0;color:var(--goal);font-size:clamp(19px,3.1dvh,32px);font-weight:750;line-height:1.15;overflow-wrap:anywhere}.goal-summary p{margin:0;font-size:clamp(12px,1.7dvh,15px);line-height:1.35;color:#d4e2df}.goal-summary #goalAmount{font-size:clamp(39px,7.2dvh,72px);color:var(--goal);font-weight:800;letter-spacing:-.04em;line-height:1.1}.goal-summary #goalPercent{font-size:clamp(17px,3dvh,28px);font-weight:750;color:var(--goal)}.goal-stats{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border-block:1px solid #ffffff20;padding:9px 0;gap:3px}.goal-stats div{display:grid;gap:2px}.goal-stats div+div{border-left:1px solid #ffffff18}.goal-stats strong{font-size:clamp(18px,3dvh,25px)}.goal-stats small,.goal-summary>small{font-size:11px;color:#a4b4bf}.goal-stats #goalWins{color:#4ee09b}.goal-stats #goalLosses{color:#ff737d}.goal-summary>b{font-size:clamp(12px,2dvh,16px)}
+.name-dialog{width:min(92vw,410px);background:#222c37;color:#f5f6f8;border:1px solid #455564;border-radius:20px;padding:25px;box-shadow:0 18px 90px #0008}.name-dialog::backdrop{background:#101620d9;backdrop-filter:blur(6px)}.name-dialog form{display:grid;gap:12px}.name-dialog h2{margin:0;font-size:24px;line-height:1.2}.name-dialog p{margin:0;color:#b5c3cc;line-height:1.4;font-size:13px}.name-icon{color:#53d991;font-weight:800;font-size:24px}.name-dialog input,.name-dialog button{width:100%;min-height:45px}.name-dialog label{font-size:13px;font-weight:600}
+@media(max-height:570px){.goal-summary{gap:4px}.goal-symbol{width:40px;font-size:26px}.goal-summary #goalAmount{font-size:35px}.goal-stats{padding:5px 0}.goal-summary h2{font-size:18px}.goal-summary #goalDetail{font-size:11px}}
+.auth-card .signup-cta{font-size:clamp(16px,3.9vw,19px);line-height:1.5;font-weight:600;color:#e6f2ec;margin:7px 0 3px}.auth-card .signup-cta a{color:#ffbc68;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+
+html,body{height:100%;width:100%;overflow-x:hidden}body{padding-top:34px}.demo-banner{position:fixed;top:0;left:0;right:0;height:34px;display:flex;align-items:center;justify-content:center;background:#10271b;border-bottom:1px solid #45a45e;color:#d6ffdb;font-size:10px;font-weight:800;letter-spacing:.05em;z-index:99;pointer-events:none}.shell{min-height:calc(100dvh - 34px);height:calc(100dvh - 34px)}.auth-overlay{inset:34px 0 0;overflow:auto;z-index:40}.auth-card{padding:18px 12px;gap:8px}.auth-card img{width:145px!important}.auth-card .field{width:min(340px,100%)}.auth-card label.check{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px}.auth-card label.check input{width:auto!important}.auth-card p{font-size:12px}.demo-again{position:fixed;z-index:10;bottom:5px;right:5px;font-size:10px;padding:6px 9px;background:#234333;border:1px solid #4b7659;color:#e4f4e6}.demo-again[hidden]{display:none}.commercial-wrap{width:min(95%,450px);margin:auto;padding:20px 12px;text-align:center}.commercial-wrap>img{width:150px;margin:5px auto 14px}.commercial-wrap #commercialCard{background:linear-gradient(145deg,#192c1d,#101a12);border:1px solid #425744;border-radius:18px;padding:20px;text-align:left}.commercial-wrap h2{margin:0 0 12px;font-size:22px}.commercial-wrap p{font-size:13px;color:#bdd1bf}.commercial-wrap label{display:grid;gap:5px;font-size:12px;margin:10px 0}.commercial-wrap input{min-width:0;width:100%;padding:12px;background:#14231a;border:1px solid #4d6350;color:#e8f3ec;border-radius:8px}.commercial-wrap button{width:100%;margin-top:10px;background:linear-gradient(115deg,#47d511,#229704);color:#142913}.commercial-wrap dl{display:grid;grid-template-columns:1fr 1fr;font-size:13px;gap:13px;margin:15px 0}.commercial-wrap dd{margin:0;text-align:right;overflow-wrap:anywhere}.activation-check{color:#82ea7f;font-size:40px;line-height:1;text-align:center}.demo-plans{display:grid;grid-template-columns:1fr 1fr;gap:9px}.demo-plans>div{border:1px solid #3f5742;background:#14231a;padding:12px;border-radius:10px}.demo-plans b{display:block;font-size:19px;margin-top:5px}.demo-plans button{font-size:11px;padding:9px}.demo-plans small{color:#aed2ab}.commercial-wrap [disabled]{opacity:.9;cursor:default}.auth-card .signup-cta{font-size:11px}.auth-card #authFeedback{color:#87d6a1;font-size:12px}.goal-summary{max-height:100%;overflow:auto}#calendarCredit{display:none!important}[hidden]{display:none!important}@media(max-width:500px){.shell main{height:calc(100dvh - 34px);min-height:0}.shell{height:calc(100dvh - 34px)}.auth-card>input,.auth-card>select{height:39px}.auth-card>button{height:40px;min-height:40px}.auth-card h1{font-size:21px}#demoBanner{font-size:9px}.demo-again{bottom:2px;right:2px}.goal-summary{max-height:100%;overflow:auto}}
+</style></head><body><div id="demoBanner" class="demo-banner">SIMULAÇÃO • SEM DINHEIRO REAL</div><button id="demoAgain" type="button" class="demo-again">Reiniciar exemplo</button><div id="commercial" hidden><div class="commercial-wrap"><img src="/rtm_logo.webp" alt="RTM"><div id="commercialCard"></div><p class="muted">Tela ilustrativa. Nenhum cadastro, pagamento ou licença real será criado.</p></div></div>
+<div class="shell" id="shell" inert aria-hidden="true"><aside class="sidebar"><div class="brand"><div class="mark" aria-hidden="true"><i></i><i></i><i></i></div><div><strong>RTM</strong><small>ROBÔ TRADER MÁGICO</small></div></div><nav aria-label="Menu"><button data-page="home" class="active"><span>⌂</span>Início</button><button data-page="ops"><span>⇄</span>Operações</button><button data-page="settings"><span>⚙</span>Estratégias</button><button data-page="help"><span>ⓘ</span>Ajuda</button><button data-page="contact"><span>✉</span>Contato</button></nav><div class="sidebottom"><div><div class="sub" id="date"></div><div class="clock" id="clock">--:--:--</div><div class="sub">Horário de Brasília</div></div><div class="smallbox"><div class="status">● RTM Web</div><div class="sub">RTM Web Premium</div></div><button disabled class="outline">Sacar</button><button disabled class="green">Depositar</button><button id="reset">Sair</button></div></aside>
+<main><header><div class="heading" id="headerState" data-connection="offline"><span><i class="dot"></i><b id="status">Aguardando login</b></span><span class="sub">RTM Web</span></div><div class="values"><button id="refreshAccount" type="button">Sair</button><div><span class="sub">Conta</span><strong id="mode">—</strong></div><div><span class="sub" id="balanceLabel">Saldo da corretora</span><strong id="balance">—</strong></div><div><span class="sub">Resultado hoje</span><strong id="realized">—</strong></div></div></header><div class="market-ticker" role="region" aria-label="Cotações e notícias"><div id="tickerTrack">Aguardando informações do mercado…</div></div><div class="content">
+<section id="home" class="screen active"><div id="stage" class="stage"><div id="sessionBanner" class="session-banner" hidden></div><div id="marketNotice" class="market-notice" hidden></div><div id="visualField" class="visual-field"><canvas id="scanCanvas" aria-hidden="true"></canvas><section id="goalSummary" class="goal-summary" hidden aria-live="polite"><div class="goal-symbol" id="goalSymbol">✓</div><h2 id="goalTitle"></h2><p id="goalSubtitle"></p><strong id="goalAmount"></strong><span id="goalPercent"></span><div class="goal-stats"><div><strong id="goalTrades">0</strong><small>Operações</small></div><div><strong id="goalWins">0</strong><small>Ganhos</small></div><div><strong id="goalLosses">0</strong><small>Perdas</small></div></div><p id="goalDetail"></p><b>Volte amanhã, a partir das 00h00.</b><small>Horário de Brasília</small></section><span id="visualLabel" class="visual-label">Gráfico ilustrativo</span><div id="analysisSignal" class="analysis-signal" hidden></div><div id="tradeResult" hidden aria-live="polite"><div id="tradeFlags" class="trade-flags"></div><span class="trade-meta" id="tradeResultLabel">Operação</span><div class="trade-value-row"><strong id="tradeResultValue">—</strong><div id="tradeRing" class="trade-ring" hidden><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="ring-track"/><circle cx="40" cy="40" r="34" class="ring-fill" id="ringFill" pathLength="100"/></svg><span id="tradeTime" class="trade-time" aria-label="Tempo restante"></span></div></div><span class="trade-meta" id="tradeResultNote"></span></div></div><div class="stage-controls"><h2 id="caption">Pronto para começar</h2><button id="toggle" type="button" aria-pressed="false" disabled><span id="lensHint">Iniciar operações</span></button><p id="stageDetail"></p><p id="sessionLabel" class="muted"></p><span class="official-link" aria-disabled="true">Economic calendar by ShowMyTrades</span></div></div></section>
+<section id="ops" class="screen"><div class="homeTop"><h1>Operações</h1><select id="period" style="width:auto" aria-label="Período"><option>Hoje</option><option>Ontem</option><option>7 dias</option><option>30 dias</option><option>Mês selecionado</option></select></div><div class="summary"><div class="metric"><small>Operações</small><b id="tradeCount">—</b></div><div class="metric"><small>Ganhos / Perdas</small><b id="tradeWins">—</b></div><div class="metric"><small>Resultado</small><b id="tradeTotal" class="status">—</b></div></div><div class="panel tableWrap"><table><thead><tr><th>Horário</th><th>Ativo</th><th>Direção</th><th>Entrada</th><th>Resultado</th></tr></thead><tbody><tr><td colspan="5" class="empty" id="history">Nenhuma operação confirmada neste período.</td></tr></tbody></table></div><div class="page-nav"><button id="histPrev" type="button">Anterior</button><span id="histPage"></span><button id="histNext" type="button">Próxima</button></div><div class="panel"><div class="month-bar"><h3>Estatísticas</h3><input id="month" type="month" aria-label="Mês das estatísticas"></div><div id="monthStats" class="summary"></div><p class="muted">Resultados fictícios para demonstrar a tela.</p></div></section>
+<section id="settings" class="screen"><h1>Estratégias</h1><form id="settingsForm" class="panel"><div class="profile-head"><label class="field">Perfil<select name="profile"><option>Conservador</option><option>Moderado</option><option>Agressivo</option></select></label><span class="official-link" aria-disabled="true">Entenda os perfis</span></div><label class="field" id="maxOpsField">Máximo de operações por dia<input name="max_ops" type="number" min="1" max="100" value="3"></label><div class="fields"><label class="field">Tipo de entrada<select name="stake_mode"><option value="% da banca">% do saldo</option><option>Valor fixo</option></select></label><label class="field">Valor de entrada / percentual<input name="stake" type="number" min="0.01" step="0.01" value="3.3" required></label><label class="field">Meta de ganhos (% do saldo)<input name="goal" type="number" min="1" max="30" step="0.1" value="2" required></label><label class="field">Limite de perdas (% do saldo)<input name="stoploss" type="number" min="1" max="100" step="0.1" value="5" required></label><label class="field">Mercado<select name="market_type"><option>Mercado aberto</option><option value="OTC">Mercado alternativo (OTC)</option></select></label><label class="field">Ativos<select name="asset"><option value="Todos (automático)">Todos os disponíveis</option><option>EURUSD</option><option>EURJPY</option><option>EURGBP</option><option>GBPUSD</option><option>GBPJPY</option></select></label><label class="field">Duração da operação<select name="expiry"><option>1 minuto</option><option>5 minutos</option></select></label><label class="field">Retorno mínimo (%)<input name="payout_min" type="number" min="0" max="100" value="84" required></label><label class="field">Qualidade mínima do sinal (0–100)<input name="score_min" type="number" min="0" max="100" step="1" value="80" required></label></div><label class="check"><input type="checkbox" name="gale"> Dobrar a próxima entrada após uma perda (uma vez)</label><label class="field">Estratégia<select name="strategy"><option value="RTM Precision">RTM Precision</option><option value="RTM Classic">RTM Classic</option></select></label><p class="muted">O nível de qualidade filtra os sinais; não representa uma garantia de acerto. O RTM realiza apenas uma operação por vez. Os percentuais são limites de gestão, não promessa de lucro.</p><div class="formfoot"><button class="orange" type="submit">Salvar configurações</button><button type="button" id="defaults">Restaurar padrão</button></div></form></section>
+<section id="help" class="screen"><h1>Central de Ajuda</h1><div class="helpgrid"><div class="panel"><h3>Início</h3><p class="muted">Toque em Iniciar operações para começar e em Pausar para interromper novas entradas. A operação em andamento aparece no centro.</p></div><div class="panel"><h3>Estratégias</h3><p class="muted">Escolha o perfil de gestão. Consulte os limites antes de iniciar.</p></div><div class="panel"><h3>Cotações</h3><p class="muted">O gráfico de pesquisa é uma animação ilustrativa. Neste ambiente todos os valores e movimentos são simulados.</p></div><div class="panel"><h3>Conta</h3><p class="muted">A conta é escolhida ao entrar.</p></div></div></section>
+<section id="contact" class="screen"><h1>Contato e suporte</h1><div class="panel"><h3>RTM | Robô Trader Mágico</h3><p>Suporte Oficial RTM</p><p class="muted">RTM Web Premium.</p><div id="licenseInfo" class="license-info">Licença ativa</div><span class="official-link" aria-disabled="true">Site oficial e planos do RTM</span><span class="official-link" aria-disabled="true">Suporte Oficial RTM</span><button id="about">Demonstração sem conexão externa</button></div></section>
+</div><footer>RTM Web • Demonstração sem operações reais</footer></main></div><div id="toast" role="status" hidden></div><dialog id="nameDialog" class="name-dialog"><form id="nameForm"><div class="name-icon">RTM</div><h2>Como podemos chamar você?</h2><p>Este nome vai aparecer no seu painel e nos seus resultados.</p><label for="displayName">Seu nome</label><input id="displayName" type="text" autocomplete="given-name" maxlength="80" required placeholder="Ex.: Fabio Gimenes"><button class="orange" id="nameSave" type="button">Continuar</button><p id="nameFeedback" role="status"></p></form></dialog><dialog id="termsDialog" style="max-width:min(520px,92vw);width:92vw;background:#232b38;border:1px solid #475560;border-radius:16px;color:#f5f6f8;padding:20px"><h2>Termos de uso e riscos</h2><div id="termsScroll" tabindex="0" style="max-height:48vh;overflow:auto;padding-right:8px;line-height:1.6"><h3>1. Uso do RTM</h3><p>O RTM é uma ferramenta de automação independente da corretora. O acesso depende da licença válida. A pessoa deve ser maior de idade e ter autorização para utilizar a própria conta.</p><h3>2. Riscos financeiros</h3><p>Operações com dinheiro real têm risco de perda total do valor usado em cada entrada. O resultado passado, os sinais, as estratégias, o retorno indicado e os limites definidos não garantem ganhos nem impedem perdas. Não utilize recursos indispensáveis para suas despesas.</p><h3>3. Mercado e execução</h3><p>O mercado OTC é diferente do mercado aberto. Cotações, pagamentos, saques, disponibilidade e confirmação das entradas dependem da corretora. A conexão pode falhar e uma ordem já enviada pode ser executada apesar de uma interrupção.</p><h3>4. Gestão</h3><p>Os perfis definem limites de exposição e quantidade de operações. Os limites são calculados sobre o saldo inicial do dia e as perdas ou ganhos podem ultrapassar uma meta na operação que a atinge. O cliente pode pausar novas entradas a qualquer momento.</p><h3>5. Notícias</h3><p>O calendário cobre eventos programados e pode apresentar atrasos ou alterações. Não antecipa acontecimentos imprevistos e não é garantia de segurança ou resultado. Os avisos de horário não representam previsão de acerto.</p><h3>6. Dados do serviço</h3><p>A identificação da conta, licença, nome, aceite dos termos, configurações e registros de operações são utilizados para prestar suporte, manter o histórico e aplicar os limites. A senha da corretora não é salva no aparelho pelo RTM.</p><h3>7. Aceite</h3><p>Ao aceitar, você confirma que compreendeu os riscos, escolheu utilizar o serviço e está ciente de que nenhuma rentabilidade é prometida. Neste exemplo, o aceite é apenas ilustrativo, não é registrado e não possui efeito jurídico.</p><p>Versão: 26/12/2026.</p></div><div style="display:flex;gap:8px;margin-top:12px"><button id="termsAccept" disabled type="button">Li e aceito</button><button id="termsClose" type="button">Voltar</button></div></dialog>
+<div class="auth-overlay" id="login"><div class="auth-layout" style="grid-template-columns:1fr;max-width:500px;min-height:0"><form class="auth-card" id="loginForm" autocomplete="off"><img src="/rtm_logo.webp" alt="RTM" style="width:min(190px,75%);margin-bottom:10px"><h1>Entrar no RTM</h1><p class="muted">Experimente com dados inventados. Não informe sua senha real.</p><label class="field">Corretora<select id="broker" aria-label="Corretora"><option value="iqoption">IQ Option</option><option value="exnova" disabled>Exnova — em breve</option></select></label><input id="email" type="text" aria-label="E-mail fictício" placeholder="Digite qualquer texto" maxlength="254" autocomplete="off"><input id="password" type="password" aria-label="Senha fictícia" placeholder="Somente dados inventados" maxlength="256" autocomplete="off"><select id="account" aria-label="Tipo de conta"><option value="PRACTICE">DEMO</option><option value="REAL">REAL</option></select><label class="check"><input id="termsCheck" type="checkbox" disabled required> Aceito os <button id="termsOpen" type="button" style="padding:0;background:none;border:0;color:#ffa64d;text-decoration:underline">termos e riscos</button></label><button id="enter" class="orange" type="button" disabled>Entrar</button><div id="authFeedback" role="status">Licença mensal fictícia • ativa</div><p class="muted signup-cta">Exemplo de cadastro: <span class="official-link" aria-disabled="true">Cadastre-se na IQ Option</span>.</p><p class="muted">Precisa de ajuda? <span class="official-link" aria-disabled="true">Suporte Oficial RTM</span> · © RTM</p></form></div></div>
+<script>'use strict';
+const $=id=>document.getElementById(id), view=new URLSearchParams(location.search).get('tela')||'interativo', guided=view!=='interativo';
+const fmt=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const profiles={Conservador:[3.3,2,5,3],Moderado:[5,4,10,5],Agressivo:[10,6,20,8]};
+let playing=false,active=false,phase=0,timer=0,ticks=0,profit=0,base=500,rows=[],profile='Conservador',finished=false,paused=false;
+const btn=(id,fn)=>$(id).addEventListener('click',fn);
+const now=()=>new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo'});
+const showPage=name=>{document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('active',e.id===name));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='ops')historyRender()};
+function connect(){ $('login').hidden=true;$('shell').inert=false;$('shell').removeAttribute('aria-hidden');$('headerState').dataset.connection='online';$('status').textContent='Simulação conectada';$('mode').textContent='DEMO';$('balanceLabel').textContent='Saldo virtual';$('tickerTrack').textContent='Cenário ilustrativo · EUR/USD · GBP/JPY · USD/JPY • sem cotações reais';$('licenseInfo').textContent='Licença mensal fictícia • ativa';$('toggle').disabled=false;showPage('home');render(); }
+function render(){ $('balance').textContent=fmt(base+profit);$('realized').textContent=(profit>0?'+':'')+fmt(profit);$('realized').style.color=profit<0?'var(--red)':profit>0?'var(--green)':'';historyRender(); }
+function historyRender(){ const p=$('period').value, list=p==='Ontem'?[]:rows; $('tradeCount').textContent=list.length;$('tradeWins').textContent=list.filter(r=>r.profit>0).length+' / '+list.filter(r=>r.profit<0).length;$('tradeTotal').textContent=fmt(list.reduce((s,r)=>s+r.profit,0)); const tbody=$('ops').querySelector('tbody');tbody.replaceChildren();if(!list.length){const tr=tbody.insertRow(),td=tr.insertCell();td.colSpan=5;td.className='empty';td.textContent='Nenhuma operação simulada neste período.'}else for(const r of [...list].reverse()){const tr=tbody.insertRow();for(const value of [r.time,r.asset,r.dir,fmt(r.stake),fmt(r.profit)]){const td=tr.insertCell();td.textContent=value;if(value===fmt(r.profit))td.style.color=r.profit>=0?'var(--green)':'var(--red)'}}$('histPage').textContent='1 / 1';$('histPrev').disabled=true;$('histNext').disabled=true;const metrics=$('monthStats');metrics.replaceChildren();for(const [label,value] of [['Operações',rows.length],['Taxa ilustrativa',rows.length?(100*rows.filter(r=>r.profit>0).length/rows.length).toFixed(0)+'%':'—'],['Resultado',fmt(profit)]]){const d=document.createElement('div'),sm=document.createElement('small'),b=document.createElement('b');d.className='metric';sm.textContent=label;b.textContent=value;d.append(sm,b);metrics.append(d)} }
+function clearTrade(){active=false;$('tradeResult').hidden=true;$('tradeResult').dataset.active='false';$('tradeRing').hidden=true;$('visualField').classList.remove('show-trade')}
+function search(){clearTrade();$('caption').textContent='Pesquisando ativos';$('stageDetail').textContent='Análise ilustrativa de candles';$('lensHint').textContent='Pausar operações';$('sessionLabel').textContent='Demonstração • tempo acelerado';ticks=3}
+function trade(){active=true;phase++;ticks=7;const pair=phase%2===1?'EUR/USD':'GBP/JPY';$('visualField').classList.add('show-trade');$('tradeResult').hidden=false;$('tradeResult').dataset.active='true';$('tradeFlags').textContent=phase%2===1?'🇪🇺 🇺🇸':'🇬🇧 🇯🇵';$('tradeResultLabel').textContent=pair+' • '+(phase%2===1?'BAIXA':'ALTA');$('tradeResultValue').textContent=fmt(base*profiles[profile][0]/100);$('tradeResultValue').style.color='';$('tradeResultNote').textContent='Operação simulada em andamento';$('tradeRing').hidden=false;ring(); }
+function ring(){$('tradeTime').textContent='0:'+String(Math.max(0,ticks)).padStart(2,'0');$('ringFill').style.strokeDashoffset=String(100*(1-ticks/7))}
+function settlement(){ const stake=Math.round(base*profiles[profile][0])/100, result=phase===1?-stake:Math.round(stake*.84*100)/100;profit=Math.round((profit+result)*100)/100;rows.push({time:now(),asset:phase%2===1?'EUR/USD':'GBP/JPY',dir:phase%2===1?'BAIXA':'ALTA',stake,profit:result});active=false;$('tradeResult').dataset.active='false';$('tradeResultValue').textContent=(result>0?'+':'')+fmt(result);$('tradeResultValue').style.color=result>0?'var(--green)':'var(--red)';$('tradeResultNote').textContent=result>0?'Vitória simulada':'Perda simulada';$('tradeRing').hidden=true;$('caption').textContent='Resultado simulado';ticks=3;render();if(profit>=base*profiles[profile][1]/100 || profit<=-base*profiles[profile][2]/100 || rows.length>=profiles[profile][3]){finished=true;setTimeout(()=>{if(finished)goal(profit<0?'loss':'win')},1400)}}
+function goal(kind){playing=false;active=false;finished=true;clearTrade();$('stage').classList.add('goal-mode');$('goalSummary').hidden=false;$('scanCanvas').hidden=true;$('visualLabel').hidden=true;const lost=kind==='loss',met=lost?profit<=-base*profiles[profile][2]/100:profit>=base*profiles[profile][1]/100;$('goalSummary').dataset.kind=lost?'loss':'win';$('goalSymbol').textContent=lost?'!':'✓';$('goalTitle').textContent=lost&&met?'Limite de perda atingido':met?'Parabéns, Cliente Demo!':'Sessão simulada concluída';$('goalSubtitle').textContent=lost&&met?'Novas operações foram interrompidas.':met?'Meta de ganhos atingida.':'Limite de operações alcançado.';$('goalAmount').textContent=(profit>0?'+':'')+fmt(profit);$('goalAmount').style.color=lost?'var(--red)':'var(--green)';$('goalPercent').textContent=(profit/base*100).toFixed(2).replace('.',',')+'%';$('goalTrades').textContent=rows.length;$('goalWins').textContent=rows.filter(r=>r.profit>0).length;$('goalLosses').textContent=rows.filter(r=>r.profit<0).length;$('goalDetail').textContent='Exemplo educativo • saldo e resultado fictícios.'}
+function restart(){playing=false;active=false;finished=false;paused=false;phase=0;profit=0;rows=[];$('goalSummary').hidden=true;$('scanCanvas').hidden=false;$('visualLabel').hidden=false;$('stage').classList.remove('goal-mode');clearTrade();$('caption').textContent='Pronto para começar';$('lensHint').textContent='Iniciar operações';$('stageDetail').textContent='Ambiente seguro de demonstração';render()}
+function start(){if(finished)return;playing=true;paused=false;search()}
+function toggle(){if(finished)return;if(playing){playing=false;paused=true;$('lensHint').textContent='Retomar operações';if(!active){$('caption').textContent='Pesquisa pausada';clearTrade()}}else if(active){playing=true;paused=false;$('lensHint').textContent='Pausar operações'}else start()}
+function tick(){ $('clock').textContent=now();$('date').textContent=new Date().toLocaleDateString('pt-BR');if(guided||finished)return;if(!playing&&!active)return;if(active){ticks--;ring();if(ticks<=0)settlement();return}if(playing&&--ticks<=0){if($('tradeResult').hidden)trade();else search()}}
+function applyProfile(){const f=$('settingsForm'),v=profiles[profile];f.elements.stake.value=v[0];f.elements.goal.value=v[1];f.elements.stoploss.value=v[2];f.elements.max_ops.value=v[3];f.elements.stake_mode.value='% da banca';f.elements.gale.checked=false}
+$('settingsForm').querySelectorAll('input,select').forEach(e=>{if(!['profile','strategy'].includes(e.name))e.disabled=true});$('settingsForm').elements.profile.addEventListener('change',e=>{if(active||playing||rows.length){e.target.value=profile;$('toast').hidden=false;$('toast').textContent='Reinicie a demonstração para mudar o perfil.';setTimeout(()=>$('toast').hidden=true,2200);return}profile=e.target.value;applyProfile()});
+$('settingsForm').addEventListener('submit',e=>e.preventDefault());btn('defaults',()=>{restart();profile='Conservador';$('settingsForm').elements.profile.value=profile;applyProfile()});$('period').addEventListener('change',historyRender);$('month').value=new Date().toISOString().slice(0,7);$('month').disabled=true;document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));btn('toggle',toggle);
+function leave(){restart();$('shell').inert=true;$('shell').setAttribute('aria-hidden','true');$('login').hidden=false;$('email').value='cliente@exemplo.test';$('password').value='demo123';$('termsCheck').checked=false;$('enter').disabled=true;$('authFeedback').textContent='Licença mensal de exemplo • ativa';}
+btn('reset',leave);btn('refreshAccount',leave);btn('demoAgain',()=>{if(guided)return;restart();showPage('home');start()});
+const login=()=>{if(!$('termsCheck').checked)return;$('email').value='';$('password').value='';connect();$('displayName').value='Cliente Demo';$('nameDialog').showModal()};
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();login()});btn('enter',login);btn('termsOpen',()=>{$('termsDialog').showModal();$('termsScroll').scrollTop=0;$('termsAccept').disabled=false});btn('termsAccept',()=>{$('termsCheck').checked=true;$('termsDialog').close();$('enter').disabled=false});btn('termsClose',()=>$('termsDialog').close());const begin=()=>{$('displayName').value='Cliente Demo';$('nameDialog').close();start()};$('nameForm').addEventListener('submit',e=>{e.preventDefault();begin()});btn('nameSave',begin);
+$('account').value='PRACTICE';$('account').disabled=true; $('email').value='cliente@exemplo.test';$('password').value='demo123';$('authFeedback').textContent='Licença mensal fictícia • ativa';$('sessionLabel').textContent='DEMONSTRAÇÃO • sem conexão real';
+$('demoBanner').textContent=guided?'TELA ILUSTRATIVA • CONTROLES BLOQUEADOS':'SIMULAÇÃO GUIADA • SEM DINHEIRO REAL';
+const commercial=$('commercial');
+if(['cadastro','ativacao','plano'].includes(view)){
+ $('shell').hidden=true;$('login').hidden=true;commercial.hidden=false;
+ const card=$('commercialCard');const values={cadastro:'<h2>Cadastro RTM</h2><p>Preencha os dados vinculados à sua licença.</p><label>Nome completo<input value="Cliente Demonstração" disabled></label><label>WhatsApp com DDD<input value="(00) 00000-0000" disabled></label><label>E-mail IQ Option<input value="cliente@exemplo.test" disabled></label><label>Confirme o e-mail<input value="cliente@exemplo.test" disabled></label><button disabled>Verificar cadastro</button>',ativacao:'<div class="activation-check">✓</div><h2>Licença ativada</h2><p>Exemplo de confirmação de acesso.</p><dl><dt>Licença</dt><dd>Mensal</dd><dt>Conta IQ Option</dt><dd>cliente@exemplo.test</dd><dt>Ativação</dt><dd>26/12/2026</dd><dt>Validade</dt><dd>25/01/2027</dd></dl><button disabled>Acessar RTM</button>',plano:'<h2>Escolha seu plano</h2><div class="demo-plans"><div><small>Semanal</small><b>R$ 37</b><button disabled>Comprar agora</button></div><div><small>Quinzenal</small><b>R$ 67</b><button disabled>Comprar agora</button></div><div><small>Mensal</small><b>R$ 97</b><button disabled>Comprar agora</button></div><div><small>Vitalício</small><b>R$ 297</b><button disabled>Comprar agora</button></div></div>'};card.innerHTML=values[view]; 
+}else if(guided&&view!=='login'){
+ connect();phase=1; if(view==='operacao'){trade();ticks=4;ring()}else if(view==='estrategias'){showPage('settings')}else if(view==='historico'){rows=[{time:'13:20:00',asset:'EUR/USD',dir:'ALTA',stake:16.5,profit:13.86},{time:'13:18:00',asset:'GBP/JPY',dir:'BAIXA',stake:16.5,profit:-16.5},{time:'13:16:00',asset:'EUR/USD',dir:'ALTA',stake:16.5,profit:13.86}];profit=11.22;render();showPage('ops')}else if(view==='meta'||view==='perda'){const won=view==='meta';rows=(won?[-16.5,13.86,13.86]:[-16.5,-16.5]).map((profit,i)=>({time:'13:2'+i+':00',asset:'EUR/USD',dir:'ALTA',stake:16.5,profit}));profit=won?11.22:-33;render();goal(won?'win':'loss')}else{playing=true;search()}
+} 
+if(guided){document.querySelectorAll('button,input,select').forEach(x=>x.disabled=true);$('shell').inert=true;$('login').inert=true;$('commercial').inert=true;$('demoAgain').hidden=true}
+setInterval(tick,1000);tick();
+
+// Decorative chart only. No synthetic candle or line is ever sent to the trading engine.
+(()=>{
+ const canvas=$("scanCanvas"),ctx=canvas.getContext("2d"),field=$("visualField");
+ if(!ctx)return;
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+ let w=0,h=0,ratio=1,previous=0;
+ const resize=()=>{const r=field.getBoundingClientRect();w=r.width;h=r.height;ratio=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(w*ratio));canvas.height=Math.max(1,Math.round(h*ratio));};
+ new ResizeObserver(resize).observe(field);resize();
+ const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453123;return x-Math.floor(x);};
+ const price=n=>.50+.14*Math.sin(n*.127)+.10*Math.sin(n*.047+1.4)+.075*Math.sin(n*.301)+(hash(n)-.5)*.067;
+ function draw(t){
+  requestAnimationFrame(draw);
+  if(!w||!h||document.hidden||!$("home").classList.contains("active")||field.classList.contains("show-trade")||t-previous<33)return;
+  previous=t;
+  const moving=playing&&!reduced.matches, seconds=moving?t/1000:0;
+  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
+  const step=Math.max(12,Math.min(21,w/27)),offset=seconds*.95,start=Math.floor(offset),shift=(offset-start)*step;
+  const rows=Math.ceil(w/step)+4, y=p=>h*(.14+p*.61);
+  const bars=Array.from({length:rows},(_,i)=>{const n=start+i-2, o=price(n-1),c=price(n);return{x:(i-1)*step-shift,o,c,hi:Math.min(o,c)-.018-hash(n+351)*.022,lo:Math.max(o,c)+.018+hash(n+921)*.025};});
+  function chart(color){
+   ctx.lineWidth=1;
+   for(let k=1;k<6;k++){ctx.strokeStyle=color?"#3a637736":"#72a99115";ctx.beginPath();ctx.moveTo(0,h*k/6);ctx.lineTo(w,h*k/6);ctx.stroke();}
+   for(const b of bars){const rising=b.c<b.o,col=color?(rising?"#42eaa1":"#ff6279"):"#80ad99";ctx.strokeStyle=col;ctx.fillStyle=col;ctx.globalAlpha=color?.95:.46;
+    ctx.beginPath();ctx.moveTo(b.x,y(b.hi));ctx.lineTo(b.x,y(b.lo));ctx.stroke();
+    ctx.fillRect(b.x-step*.27,Math.min(y(b.o),y(b.c)),step*.54,Math.max(2,Math.abs(y(b.o)-y(b.c))));
+   }
+   ctx.globalAlpha=1;
+   for(const [period,col] of [[4,color?"#65e8d8":"#73ae9a50"],[9,color?"#ffba60":"#d4a75c30"]]){
+    ctx.beginPath();ctx.lineWidth=color?1.8:1.1;ctx.strokeStyle=col;
+    for(let i=0;i<bars.length;i++){let avg=0;for(let k=0;k<period;k++)avg+=price(start+i-2-k);const b=bars[i];i?ctx.lineTo(b.x,y(avg/period)):ctx.moveTo(b.x,y(avg/period));}ctx.stroke();
+   }
+  }
+  chart(false);
+  const shade=ctx.createLinearGradient(0,0,0,h);shade.addColorStop(0,"#142b28aa");shade.addColorStop(.23,"#142b2800");shade.addColorStop(.77,"#142b2800");shade.addColorStop(1,"#142b28aa");ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
+  const r=Math.max(14,Math.min(w*.16,h*.22,86)),phase=seconds*.48;
+  const ax=Math.max(0,Math.min(w*.25,(w-3*r-20)*.5)),ay=Math.min(r*.34,h*.065);
+  const x=w/2+(moving?ax*Math.sin(phase):0);
+  const k=Math.max(0,Math.min(bars.length-2,Math.floor((x+shift)/step)+1));
+  const f=Math.max(0,Math.min(1,(x-bars[k].x)/step));
+  const mid=b=>(b.o+b.c)/2;
+  const center=y(mid(bars[k])*(1-f)+mid(bars[k+1])*f);
+  const yy=Math.max(r+3,Math.min(h-1.55*r-3,center+(moving?ay*Math.sin(phase*2):0)));
+  ctx.save();ctx.beginPath();ctx.arc(x,yy,r-3,0,Math.PI*2);ctx.clip();
+  ctx.fillStyle="#152b31e8";ctx.fillRect(x-r,yy-r,r*2,r*2);chart(true);
+  ctx.strokeStyle="#d2fff238";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-r,yy);ctx.lineTo(x+r,yy);ctx.moveTo(x,yy-r);ctx.lineTo(x,yy+r);ctx.stroke();ctx.restore();
+  const angle=.77;ctx.save();ctx.lineCap="round";ctx.lineWidth=Math.max(10,r*.23);ctx.strokeStyle="#172129";ctx.shadowColor="#0008";ctx.shadowBlur=10;ctx.beginPath();ctx.moveTo(x+Math.cos(angle)*r*.92,yy+Math.sin(angle)*r*.92);ctx.lineTo(x+Math.cos(angle)*r*1.52,yy+Math.sin(angle)*r*1.52);ctx.stroke();ctx.shadowBlur=0;ctx.strokeStyle="#8598a9";ctx.lineWidth=Math.max(3,r*.075);ctx.stroke();ctx.restore();
+  const ring=ctx.createLinearGradient(x-r,yy-r,x+r,yy+r);ring.addColorStop(0,"#ffe0a2");ring.addColorStop(.35,"#c78f49");ring.addColorStop(.7,"#ffe2a5");ring.addColorStop(1,"#a46b32");
+  ctx.beginPath();ctx.arc(x,yy,r,0,Math.PI*2);ctx.strokeStyle=ring;ctx.lineWidth=Math.max(3,r*.065);ctx.shadowColor="#45c5ac";ctx.shadowBlur=10;ctx.stroke();ctx.shadowBlur=0;
+ }
+ requestAnimationFrame(draw);
+})();</script></body></html>
+
+
+

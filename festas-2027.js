@@ -56,25 +56,28 @@ if (typeof document !== 'undefined') (()=> {
   document.getElementById('inicio')?.prepend(snow);
   // Only decorative elements are added. No checkout, licenses or broker actions are changed.
   let celebrated = false;
+  let christmasGreeted = false;
   let activeOverlay = null;
   let boundaryTimer = null;
 
-  function celebrate() {
+  function celebrate(kind = "reveillon") {
     if (activeOverlay) return;
     const overlay = document.createElement('div');
     overlay.id='rtm-2027-celebration';
+    const natal=kind==='natal';
+    if(natal)overlay.classList.add('rtm-christmas-celebration');
     const canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden','true');
     const message = document.createElement('div');
     message.className='rtm-2027-message';
     message.setAttribute('role','status');
     message.setAttribute('aria-live','polite');
-    message.innerHTML='<p>O RTM deseja a você</p><strong>Feliz 2027</strong><p class="rtm-2027-wish">Que o novo ano seja de saúde, paz, prosperidade e novas conquistas.</p>';
+    message.innerHTML=natal?'<p>O RTM deseja a você</p><strong>Feliz Natal</strong><p class="rtm-2027-wish">Que esta época traga paz, amor, saúde e momentos felizes ao lado de quem você ama.</p>':'<p>O RTM deseja a você</p><strong>Feliz 2027</strong><p class="rtm-2027-wish">Que o novo ano seja de saúde, paz, prosperidade e novas conquistas.</p>';
     const close = document.createElement('button');
     close.className='rtm-2027-close';
     close.type='button';
     close.textContent='Fechar';
-    close.setAttribute('aria-label','Fechar celebração de Ano Novo');
+    close.setAttribute('aria-label',natal?'Fechar mensagem de Natal':'Fechar celebração de Ano Novo');
     overlay.append(canvas,message,close);
     document.body.append(overlay);
     activeOverlay=overlay;
@@ -99,7 +102,24 @@ if (typeof document !== 'undefined') (()=> {
     function escape(event){if(event.key==='Escape')finish()}
     close.addEventListener('click',finish);
     addEventListener('keydown',escape);
-    if(!reduced && ctx){
+    if(natal && !reduced && ctx){
+      resize();addEventListener('resize',resize);
+      const flakes=Array.from({length:width<650?45:85},()=>({x:Math.random()*width,y:Math.random()*height,r:.8+Math.random()*2.6,v:20+Math.random()*40,phase:Math.random()*6.28}));
+      let previous=performance.now();
+      function snowfall(now){
+        if(stopped)return;
+        const dt=Math.min(.04,(now-previous)/1000);previous=now;
+        ctx.clearRect(0,0,width,height);
+        for(const f of flakes){
+          f.y+=f.v*dt;f.x+=Math.sin(now*.001+f.phase)*dt*14;
+          if(f.y>height+4){f.y=-4;f.x=Math.random()*width;}
+          ctx.globalAlpha=.42+.28*Math.sin(now*.0012+f.phase);
+          ctx.fillStyle='#fff3cc';ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+        }
+        ctx.globalAlpha=1;raf=requestAnimationFrame(snowfall);
+      }
+      raf=requestAnimationFrame(snowfall);
+    } else if(!reduced && ctx){
       resize();addEventListener('resize',resize);
       const start=performance.now();
       let last=start,next=0;
@@ -147,7 +167,7 @@ if (typeof document !== 'undefined') (()=> {
       burst(width*.2,height*.27,'#ffd16a');burst(width*.8,height*.32,'#fff3b3');
       raf=requestAnimationFrame(frame);
     }
-    stopTimer=setTimeout(finish,reduced?6500:10500);
+    stopTimer=setTimeout(finish,natal?7000:reduced?6500:10500);
   }
   function applySeason(now=Date.now()){
     const theme=RTMFestas.themeAt(now);
@@ -159,6 +179,7 @@ if (typeof document !== 'undefined') (()=> {
       if(initial){initial.replaceWith(document.createTextNode('R'));title.normalize()}
       if(activeOverlay)activeOverlay.querySelector('button')?.click();
     }
+    if(theme==='natal'&&!christmasGreeted){christmasGreeted=true;celebrate('natal')}
     if(RTMFestas.celebratesAt(now)&&!celebrated){
       celebrated=true;celebrate();
     }

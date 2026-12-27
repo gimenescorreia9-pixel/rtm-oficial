@@ -57,5 +57,4 @@
 @keyframes rtm-celebration-in{from{opacity:0}to{opacity:1}}
 @keyframes rtm-message-in{from{opacity:0;transform:scale(.88) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
 @media(prefers-reduced-motion:reduce){#rtm-2027-celebration,.rtm-2027-message strong{animation:none}.rtm-reveillon .rtm-lights i{animation:none}.rtm-reveillon .rtm-snow{display:none!important}}
-#rtm-2027-celebration.rtm-christmas-celebration{background:radial-gradient(ellipse at center,#17241bea 0%,#1e0a0bde 53%,#060805a6 100%)}
-.rtm-christmas-celebration .rtm-2027-message strong{font-size:clamp(57px,11vw,144px);background:linear-gradient(170deg,#fff8db,#ffe5a3 33%,#c69743 49%,#fff8d5 60%,#edc368 90%);background-clip:text;-webkit-background-clip:text;color:transparent}
+#rtm-2027-celebration.rtm-christmas-celebration{background:radial-gradient(ellipse at center,#211411ec 0%,#23090dda 55%,#060805a6 100%)} .rtm-christmas-celebration .rtm-2027-message strong{font-size:clamp(57px,11vw,144px);background:linear-gradient(169deg,#ff9690 0%,#f94f59 29%,#aa0e23 50%,#ff6861 64%,#ec263e 100%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 21px #e735466b) drop-shadow(0 4px 2px #4d071055)}

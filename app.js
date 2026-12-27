@@ -3,8 +3,8 @@ for(let a of document.querySelectorAll('header .channel')){a.href=c.canal;a.targ
 $('h1').innerHTML=c.titulo+'<br><b>'+c.destaque+'</b>'
 $('#desc').textContent=c.descricao
 if(c.banner)$('small').textContent=c.banner
-let v=$('video');v.src=c.video;v.poster=c.capa
-$('#watch').onclick=()=>{v.scrollIntoView({block:'center'});v.play().catch(()=>{})}
+const v=$('video');if(v){v.src=c.video;v.poster=c.capa}
+$('#watch').onclick=()=>{if(v){v.scrollIntoView({block:'center'});v.play().catch(()=>{})}else $('#demo').scrollIntoView({behavior:'smooth',block:'start'})}
 $('#menu').onclick=e=>e.target.setAttribute('aria-expanded',$('nav').classList.toggle('open'))
 $('nav').onclick=()=>{$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}
 for(let [path,title,body] of [
